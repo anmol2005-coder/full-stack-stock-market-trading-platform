@@ -18,17 +18,33 @@ const uri = process.env.MONGO_URL;
 const app = express();
 
 // 1. Updated CORS with credentials enabled for cookies/auth
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://localhost:3000",
+  ...(process.env.ALLOWED_ORIGINS
+    ? process.env.ALLOWED_ORIGINS.split(",")
+        .map((url) => url.trim())
+        .filter(Boolean)
+    : []),
+];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "http://localhost:5174",
-      "http://localhost:3000",
-    ],
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "x-auth-token"],
     credentials: true,
   }),
 );
+
+
 
 // // 2. Parse cookies and JSON request bodies
 app.use(cookieParser());
@@ -215,10 +231,6 @@ app.use("/", authRoute);
 //   res.send("Done!");
 // });
 
-
-
-
-
 // Adding initial holdings and orders data for first user
 
 // app.get("/addDemoData", requireAuth, async (req, res) => {
@@ -255,10 +267,6 @@ app.use("/", authRoute);
 
 //   res.send("Demo holdings and positions added for this account!");
 // });
-
-
-
-
 
 // ✅ 2. Filter all GET routes by logged-in user's ID
 
@@ -399,4 +407,3 @@ app.get("/allOrders", requireAuth, async (req, res) => {
   let allOrders = await OrdersModel.find({ userId: req.user.id });
   res.json(allOrders);
 });
-

@@ -22,7 +22,7 @@ const BuyActionWindow = ({ uid }) => {
 
     try {
       await axios.post(
-        "http://localhost:3002/newOrder",
+        `${import.meta.env.VITE_API_URL}/newOrder`,
         {
           name: uid,
           qty,

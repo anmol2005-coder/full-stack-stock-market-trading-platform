@@ -12,7 +12,10 @@ function Signup() {
   const [successMsg, setSuccessMsg] = useState("");
 
   const { email, password, username } = inputValue;
-  const DASHBOARD_URL = "http://localhost:5174";
+
+  //urls
+  const apiUrl = import.meta.env.VITE_API_URL;
+  const dashboardUrl = import.meta.env.VITE_DASHBOARD_URL;
 
   const handleOnChange = (e) => {
     const { name, value } = e.target;
@@ -27,11 +30,11 @@ function Signup() {
     setError("");
     setSuccessMsg("");
 
-    const url = isLogin
-      ? "http://localhost:3002/login"
-      : "http://localhost:3002/signup";
+    const url = isLogin ? `${apiUrl}/login` : `${apiUrl}/signup`;
 
-    const payload = isLogin ? { email, password } : { email, password, username };
+    const payload = isLogin
+      ? { email, password }
+      : { email, password, username };
 
     try {
       const { data } = await axios.post(url, payload, {
@@ -45,8 +48,8 @@ function Signup() {
         setSuccessMsg(data.message);
         setTimeout(() => {
           const redirectUrl = data.token
-            ? `${DASHBOARD_URL}/?token=${encodeURIComponent(data.token)}`
-            : DASHBOARD_URL;
+            ? `${dashboardUrl}/?token=${encodeURIComponent(data.token)}`
+            : dashboardUrl;
           window.location.href = redirectUrl;
         }, 500);
       } else {
@@ -75,7 +78,9 @@ function Signup() {
         </div>
 
         {error && <div className="alert alert-danger py-2 small">{error}</div>}
-        {successMsg && <div className="alert alert-success py-2 small">{successMsg}</div>}
+        {successMsg && (
+          <div className="alert alert-success py-2 small">{successMsg}</div>
+        )}
 
         <form onSubmit={handleSubmit} autoComplete="off">
           {!isLogin && (

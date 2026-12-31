@@ -2,6 +2,15 @@ const User = require("../model/UserModel");
 const { createSecretToken } = require("../utils/SecretToken");
 const bcrypt = require("bcryptjs");
 
+const isProduction = process.env.NODE_ENV === "production";
+
+const cookieOptions = {
+  httpOnly: false,
+  sameSite: isProduction ? "none" : "lax",
+  secure: isProduction,
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+};
+
 module.exports.Signup = async (req, res, next) => {
   try {
     const { email, password, username, createdAt } = req.body;
@@ -14,10 +23,7 @@ module.exports.Signup = async (req, res, next) => {
     }
     const user = await User.create({ email, password, username, createdAt });
     const token = createSecretToken(user._id);
-    res.cookie("token", token, {
-      withCredentials: true,
-      httpOnly: false,
-    });
+    res.cookie("token", token, cookieOptions);
     res.status(201).json({
       message: "User signed in successfully",
       success: true,
@@ -46,10 +52,7 @@ module.exports.Login = async (req, res, next) => {
       return res.status(401).json({ message: "Incorrect password or email", success: false });
     }
     const token = createSecretToken(user._id);
-    res.cookie("token", token, {
-      withCredentials: true,
-      httpOnly: false,
-    });
+    res.cookie("token", token, cookieOptions);
     res.status(200).json({
       message: "User logged in successfully",
       success: true,

@@ -23,7 +23,7 @@ function Menu(){
     const handleExitDashboard = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("username");
-        window.location.href = "http://localhost:5173/signup";
+        window.location.href = `${import.meta.env.VITE_FRONTEND_URL}/signup`;
     };
 
     const menuClass = "menu";
