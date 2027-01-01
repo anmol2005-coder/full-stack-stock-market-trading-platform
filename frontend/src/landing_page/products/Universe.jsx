@@ -4,8 +4,10 @@ import sensibullLogo from "../../assets/sensibullLogo.svg";
 import zerodhaFundhouse from "../../assets/zerodhaFundhouse.png";
 import goldenpiLogo from "../../assets/goldenpiLogo.png";
 import dittoLogo from "../../assets/dittoLogo.png";
+import { useNavigate } from "react-router-dom";
 
 function Universe() {
+    const navigate = useNavigate();
     return ( 
         <div className="container mt-5">
             <div className="row text-center">
@@ -40,7 +42,7 @@ function Universe() {
                     <p className="text-small text-muted pt-2">Insurance</p>
                 </div>
 
-                <button className="p-2 btn btn-primary fs-5 mb-5 mt-5" style={{ width: "20%", margin: "0 auto" }} onClick={() => window.location.assign("/signup")}>Signup Now</button>
+                <button className="p-2 btn btn-primary fs-5 mb-5 mt-5" style={{ width: "20%", margin: "0 auto" }} onClick={() => navigate("/signup")}>Signup Now</button>
             </div>
         </div>
     );

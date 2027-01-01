@@ -6,8 +6,8 @@ import axios from "axios";
 import "./index.css";
 import Home from "./components/Home.jsx";
 
-const SIGNUP_URL = "http://localhost:5173/signup";
-const BACKEND_URL = "http://localhost:3002";
+const SIGNUP_URL = `${import.meta.env.VITE_FRONTEND_URL || "https://zerodha-frontend-sigma-ebon.vercel.app"}/signup`;
+const BACKEND_URL = import.meta.env.VITE_API_URL || "https://zerodha-backend-cqix.onrender.com";
 
 function ProtectedDashboard() {
   const [verified, setVerified] = useState(false);
