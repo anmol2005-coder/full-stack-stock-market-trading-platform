@@ -13,9 +13,8 @@ function Signup() {
 
   const { email, password, username } = inputValue;
 
-  //urls
-  const apiUrl = import.meta.env.VITE_API_URL;
-  const dashboardUrl = import.meta.env.VITE_DASHBOARD_URL;
+  const apiUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
+  const dashboardUrl = import.meta.env.VITE_DASHBOARD_URL?.replace(/\/+$/, "");
 
   const handleOnChange = (e) => {
     const { name, value } = e.target;
@@ -30,11 +29,13 @@ function Signup() {
     setError("");
     setSuccessMsg("");
 
-    const url = isLogin ? `${apiUrl}/login` : `${apiUrl}/signup`;
+    if (!apiUrl || !dashboardUrl) {
+      setError("Missing VITE_API_URL or VITE_DASHBOARD_URL configuration.");
+      return;
+    }
 
-    const payload = isLogin
-      ? { email, password }
-      : { email, password, username };
+    const url = isLogin ? `${apiUrl}/login` : `${apiUrl}/signup`;
+    const payload = isLogin ? { email, password } : { email, password, username };
 
     try {
       const { data } = await axios.post(url, payload, {
@@ -45,7 +46,7 @@ function Signup() {
         if (data.token) {
           localStorage.setItem("token", data.token);
         }
-        setSuccessMsg(data.message);
+        setSuccessMsg(data.message || "Success! Redirecting...");
         setTimeout(() => {
           const redirectUrl = data.token
             ? `${dashboardUrl}/?token=${encodeURIComponent(data.token)}`
@@ -78,9 +79,7 @@ function Signup() {
         </div>
 
         {error && <div className="alert alert-danger py-2 small">{error}</div>}
-        {successMsg && (
-          <div className="alert alert-success py-2 small">{successMsg}</div>
-        )}
+        {successMsg && <div className="alert alert-success py-2 small">{successMsg}</div>}
 
         <form onSubmit={handleSubmit} autoComplete="off">
           {!isLogin && (
