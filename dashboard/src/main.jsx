@@ -23,6 +23,11 @@ function ProtectedDashboard() {
 
     const token = localStorage.getItem("token");
 
+    // Set default Authorization header for ALL axios requests in the dashboard
+    if (token) {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    }
+
     axios
       .post(
         `${BACKEND_URL}/`,
@@ -39,12 +44,14 @@ function ProtectedDashboard() {
         } else {
           localStorage.removeItem("token");
           localStorage.removeItem("username");
+          delete axios.defaults.headers.common["Authorization"];
           window.location.href = SIGNUP_URL;
         }
       })
       .catch(() => {
         localStorage.removeItem("token");
         localStorage.removeItem("username");
+        delete axios.defaults.headers.common["Authorization"];
         window.location.href = SIGNUP_URL;
       });
   }, []);
