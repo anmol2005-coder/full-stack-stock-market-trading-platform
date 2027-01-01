@@ -1,11 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import axios from "axios";
+import GeneralContext from "./GeneralContext";
 import { VerticalGraph } from "./VerticalGraph";
 
 // import {holdings} from "../data/data.js";
 
 function Holdings() {
   const [allHoldings, setAllHoldings] = useState([]);
+  const { refreshKey } = useContext(GeneralContext);
 
   useEffect(() => {
     axios
@@ -17,7 +19,7 @@ function Holdings() {
       .catch((err) => {
         console.error("Error fetching holdings:", err);
       });
-  }, []);
+  }, [refreshKey]);
 
   // Data for plotting graph using chartJS
   // const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];

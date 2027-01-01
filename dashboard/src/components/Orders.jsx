@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import GeneralContext from "./GeneralContext";
 
 function Orders() {
   const [allOrders, setAllOrders] = useState([]);
+  const { refreshKey } = useContext(GeneralContext);
 
   useEffect(() => {
     axios
@@ -14,7 +16,7 @@ function Orders() {
       .catch((err) => {
         console.error("Error fetching orders:", err);
       });
-  }, []);
+  }, [refreshKey]);
 
   return (
     <div className="orders">

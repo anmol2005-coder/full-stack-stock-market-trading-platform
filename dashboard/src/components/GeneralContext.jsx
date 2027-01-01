@@ -8,12 +8,15 @@ const GeneralContext = React.createContext({
   closeBuyWindow: () => {},
   openSellWindow: (uid) => {},
   closeSellWindow: () => {},
+  refreshKey: 0,
+  triggerRefresh: () => {},
 });
 
 export const GeneralContextProvider = (props) => {
   const [isBuyWindowOpen, setIsBuyWindowOpen] = useState(false);
   const [isSellWindowOpen, setIsSellWindowOpen] = useState(false);
   const [selectedStockUID, setSelectedStockUID] = useState("");
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const handleOpenBuyWindow = (uid) => {
     setIsSellWindowOpen(false); // ensures both popups don't overlap
@@ -37,6 +40,10 @@ export const GeneralContextProvider = (props) => {
     setSelectedStockUID("");
   };
 
+  const triggerRefresh = () => {
+    setRefreshKey((prev) => prev + 1);
+  };
+
   return (
     <GeneralContext.Provider
       value={{
@@ -44,6 +51,8 @@ export const GeneralContextProvider = (props) => {
         closeBuyWindow: handleCloseBuyWindow,
         openSellWindow: handleOpenSellWindow,
         closeSellWindow: handleCloseSellWindow,
+        refreshKey,
+        triggerRefresh,
       }}
     >
       {props.children}

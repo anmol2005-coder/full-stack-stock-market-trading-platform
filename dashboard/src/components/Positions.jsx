@@ -1,8 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import axios from "axios";
+import GeneralContext from "./GeneralContext";
 
 function Positions() {
   const [allPositions, setAllPositions] = useState([]);
+  const { refreshKey } = useContext(GeneralContext);
 
   useEffect(() => {
     axios
@@ -14,7 +16,7 @@ function Positions() {
       .catch((err) => {
         console.error("Error fetching positions:", err);
       });
-  }, []);
+  }, [refreshKey]);
 
   return (
     <>

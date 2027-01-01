@@ -33,6 +33,7 @@ const SellActionWindow = ({ uid }) => {
         },
         { withCredentials: true },
       );
+      generalContext.triggerRefresh();
       generalContext.closeSellWindow();
     } catch (err) {
       alert(

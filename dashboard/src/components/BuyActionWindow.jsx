@@ -33,6 +33,7 @@ const BuyActionWindow = ({ uid }) => {
         { withCredentials: true }
       );
 
+      generalContext.triggerRefresh();
       generalContext.closeBuyWindow();
     } catch (err) {
       console.error("Error placing buy order:", err);
